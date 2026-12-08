@@ -41,7 +41,7 @@ function wrapper(plugin_info) {
         hakodate: {
             label: '函館',
             periods: [
-                { id: '00', label: '1915-1919年' },
+                { id: '00', label: '1915年' },
                 { id: '01', label: '1951-1955年' },
                 { id: '02', label: '1968年' },
                 { id: '03', label: '1986-1989年' },
@@ -121,7 +121,7 @@ function wrapper(plugin_info) {
         morioka: {
             label: '盛岡',
             periods: [
-                { id: '00', label: '1811-1912年' },
+                { id: '00', label: '1911-1912年' },
                 { id: '01', label: '1939年' },
                 { id: '02', label: '1968-1969年' },
                 { id: '03', label: '1983-1988年' },
@@ -141,7 +141,7 @@ function wrapper(plugin_info) {
         tohoku_pacific_coast: {
             label: '東北地方太平洋岸',
             periods: [
-                { id: '00', label: '1901-1913年' },
+                { id: '00', label: '1901-1916年' },
                 { id: '01', label: '1949-1953年' },
                 { id: '02', label: '1969-1982年' },
                 { id: '03', label: '1990-2008年' }
@@ -200,8 +200,8 @@ function wrapper(plugin_info) {
             label: '福島',
             periods: [
                 { id: '00', label: '1908年' },
-                { id: '01', label: '1931年' },
-                { id: '02', label: '1972-1973年' },
+                { id: '01', label: '1931-1933年' },
+                { id: '02', label: '1972-1974年' },
                 { id: '03', label: '1983年' },
                 { id: '04', label: '1996-2000年' }
             ]
@@ -367,7 +367,7 @@ function wrapper(plugin_info) {
                 { id: '01', label: '1927-1935年' },
                 { id: '02', label: '1947-1950年' },
                 { id: '03', label: '1954-1956年' },
-                { id: '03x', label: '1961-1964年 (3x)' },
+                { id: '03x', label: '1961-1964年' },
                 { id: '04', label: '1967-1970年' },
                 { id: '05', label: '1975-1979年' },
                 { id: '06', label: '1983-1988年' },
@@ -483,7 +483,7 @@ function wrapper(plugin_info) {
             periods: [
                 { id: '2man', label: '1903年 (2万分の1)' },
                 { id: '00', label: '1928-1955年' },
-                { id: '01', label: '1968年' },
+                { id: '01', label: '1966-1968年' },
                 { id: '02', label: '1985年' },
                 { id: '03', label: '1998-1999年' }
             ]
@@ -522,7 +522,7 @@ function wrapper(plugin_info) {
         omuta: {
             label: '大牟田・島原',
             periods: [
-                { id: '00', label: '1910年' },
+                { id: '00', label: '1900年' },
                 { id: '01', label: '1941-1942年' },
                 { id: '02', label: '1970年' },
                 { id: '03', label: '1983-1987年' },
@@ -575,9 +575,9 @@ function wrapper(plugin_info) {
         yatsushiro: {
             label: '八代',
             periods: [
-                { id: '00', label: '1913年' },
-                { id: '01', label: '1951年' },
-                { id: '02', label: '1968年' },
+                { id: '00', label: '1901年' },
+                { id: '01', label: '1932-1942年' },
+                { id: '02', label: '1965年' },
                 { id: '03', label: '1983-1986年' },
                 { id: '04', label: '1997-2000年' }
             ]
@@ -604,10 +604,10 @@ function wrapper(plugin_info) {
         nobeoka: {
             label: '延岡',
             periods: [
-                { id: '00', label: '1901年' },
-                { id: '01', label: '1932-1942年' },
-                { id: '02', label: '1965年' },
-                { id: '03', label: '1978-1978年' },
+                { id: '00', label: '1903年' },
+                { id: '01', label: '1932年' },
+                { id: '02', label: '1964年' },
+                { id: '03', label: '1978年' },
                 { id: '04', label: '1999-2000年' }
             ]
         },
@@ -694,20 +694,21 @@ function wrapper(plugin_info) {
     };
 
     window.plugin.KjmapLayer.optionDialog = function() {
-        var $selDataset = $('<select>', { id: 'KjmapDataset' });
+        var $selDataset = $('<select>', { id: 'KjmapDataset', 'aria-label': '地域' });
         $selDataset.append($('<option>', { value: '' }).text('地域を選択'));
         Object.keys(window.plugin.KjmapLayer.datasets).forEach(function(dsKey) {
             var dsLabel = window.plugin.KjmapLayer.datasets[dsKey].label;
             $selDataset.append($('<option>', { value: dsKey }).text(dsLabel));
         });
 
-        var $selPeriod = $('<select>', { id: 'KjmapDatasetPeriod' });
-        $selPeriod.append($('<option>', { value: '' }).text('年代を選択'));
+        var $selPeriod = $('<select>', { id: 'KjmapDatasetPeriod', 'aria-label': '年代' });
+        $selPeriod.append($('<option>', { value: '' }).text('先に地域を選択'));
         $selPeriod.prop('disabled', true);
 
         var $rangeOpacity = $('<input>', {
             type: 'range',
             id: 'KjmapLayer-opacity',
+            'aria-label': '不透明度',
             min: 0,
             max: 10,
             step: 1
@@ -723,7 +724,7 @@ function wrapper(plugin_info) {
 
         $selDataset.on('change', function() {
             var dsKey = $(this).val();
-            $selPeriod.empty().append($('<option>', { value: '' }).text('年代を選択'));
+            $selPeriod.empty().append($('<option>', { value: '' }).text(dsKey ? '年代を選択' : '先に地域を選択'));
             if (!dsKey) {
                 $selPeriod.prop('disabled', true);
                 OptionData.dataset = '';
@@ -785,7 +786,7 @@ function wrapper(plugin_info) {
             width: 'auto',
             closeCallback: function() {
                 if (!$selDataset.val() || !$selPeriod.val()) {
-                    alert('地域と年代を選択してください');
+                    alert('設定を保存するには、地域と年代の両方を選択してください。');
                     return false;
                 }
                 window.plugin.KjmapLayer.saveOption();
